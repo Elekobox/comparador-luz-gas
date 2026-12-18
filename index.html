@@ -104,6 +104,25 @@ footer b{color:var(--ye)}
 .up-status .ko{color:#a3122b}
 input.auto{border-color:#2a9d4b;background:#effaf1}
 input.falta{border-color:var(--pink);background:#fff0f2}
+.confianza{background:var(--pud);color:#fff;padding-block:14px;border-bottom:4px solid var(--ye)}
+.confianza ul{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;font-weight:800;font-size:15px}
+.llamada{margin:4px 0 12px}
+.llamada summary{list-style:none;display:inline-flex;align-items:center;cursor:pointer}
+.llamada summary::-webkit-details-marker{display:none}
+.cta form{background:none;border:0;box-shadow:none;padding:12px 0 0;color:var(--ink)}
+.cta form .row{margin-bottom:10px}
+.cta form .check{font-size:14px;min-height:auto;margin:6px 0 12px;align-items:flex-start}
+.cta form .check a{color:var(--pu);font-weight:800}
+.llam-st{margin:10px 0 0;font-weight:800}
+.llam-st.ko{color:#a3122b}
+.extras{display:grid;gap:10px;margin-bottom:18px}
+.extra{background:var(--pud);border:2px solid var(--ye);border-radius:12px;padding:12px 14px;font-size:15px}
+.extra b{color:var(--ye)}
+.extra p{margin:0;max-width:none}
+.movil{background:var(--pu);color:#fff;border-top:6px solid var(--ye)}
+.movil h2{color:var(--ye)}
+.movil p{color:#f1e7f8}
+footer a{color:var(--ye)}
 .cta-dato{font-size:14px;color:var(--soft);margin:0}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
@@ -124,6 +143,12 @@ input.falta{border-color:var(--pink);background:#fff0f2}
     </div>
   </div>
 </header>
+<div class="band confianza"><ul class="wrap">
+  <li>📍 Empresa de Foz, en A Mariña</li>
+  <li>💶 Gratis para ti</li>
+  <li>⚡ Sin cortes de luz ni obras</li>
+  <li>🤝 Nos encargamos de todo el papeleo</li>
+</ul></div>
 
 <main class="band">
   <div class="wrap grid">
@@ -198,6 +223,7 @@ input.falta{border-color:var(--pink);background:#fff0f2}
 
     <div aria-live="polite">
       <div id="hero" class="hero"></div>
+      <div id="extras" class="extras"></div>
       <div class="cta" id="cta">
         <h3>¿Te interesa? Nosotros te hacemos el cambio</h3>
         <p>Envíanos tu factura y en Elekobox te decimos la compañía y nos encargamos de todo el cambio, sin coste para ti.</p>
@@ -205,6 +231,22 @@ input.falta{border-color:var(--pink);background:#fff0f2}
           <a class="btn wa" id="wa" href="https://wa.me/34631915793" target="_blank" rel="noopener">Enviar factura por WhatsApp</a>
           <a class="btn" id="mail" href="mailto:infoelekobox@gmail.com" target="_blank" rel="noopener">Enviar por email</a>
         </div>
+        <details class="llamada" id="llamada">
+          <summary class="btn alt2">📞 Prefiero que me llaméis</summary>
+          <form id="f-llamada" autocomplete="on" novalidate>
+            <div class="row">
+              <label><span>Tu nombre</span><input id="ll-nombre" name="nombre" required autocomplete="name" maxlength="60"></label>
+              <label><span>Tu teléfono</span><input id="ll-tel" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" maxlength="20"></label>
+            </div>
+            <div class="row">
+              <label><span>¿Cuándo te viene mejor?</span><select id="ll-hora" name="horario"><option>Por la mañana</option><option>Por la tarde</option><option>Me da igual</option></select></label>
+            </div>
+            <label class="check"><input id="ll-ok" type="checkbox" required> <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>. Solo usaremos tus datos para llamarte por esta consulta.</span></label>
+            <input type="text" id="ll-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <button class="btn" type="submit" id="ll-btn">Que me llamen</button>
+            <p class="llam-st" id="ll-st" aria-live="polite"></p>
+          </form>
+        </details>
         <p class="cta-dato">WhatsApp y teléfono: <b>631 915 793</b> · Email: <b>infoelekobox@gmail.com</b><br>Adjunta una foto o el PDF de tu factura en el mensaje.</p>
       </div>
       <p class="note">Estimación con las mejores ofertas actuales del mercado, revisadas cada día, sin descuentos de bienvenida y con impuestos (IVA 21 %, impuesto eléctrico o de hidrocarburos), bono social y alquiler de contador. El precio final te lo confirmamos al ver tu factura.</p>
@@ -226,12 +268,20 @@ input.falta{border-color:var(--pink);background:#fff0f2}
   </div>
 </section>
 
+<section class="band movil">
+  <div class="wrap">
+    <h2>¿También pagas mucho de fibra y móvil?</h2>
+    <p>En Elekobox somos informáticos: te revisamos la tarifa de internet y móvil y te decimos si puedes pagar menos con la misma velocidad y los mismos gigas. Sin compromiso.</p>
+    <div class="cta-btns"><a class="btn wa" id="wa-movil" href="https://wa.me/34631915793?text=Hola%20Elekobox%2C%20quiero%20que%20me%20revis%C3%A9is%20la%20tarifa%20de%20fibra%20y%20m%C3%B3vil." target="_blank" rel="noopener">Revisar mi fibra y móvil por WhatsApp</a></div>
+  </div>
+</section>
+
 <footer class="band">
   <div class="wrap brand">
     <img src="logo.png" alt="" width="64" height="64">
     <div>
-      <p>Una herramienta gratuita de <b>Elekobox Soluciones Informáticas</b> · Foz · WhatsApp y teléfono 631 915 793 · infoelekobox@gmail.com</p>
-      <p>Cálculo con los impuestos y cargos vigentes en España: IVA 21 %, impuesto especial sobre la electricidad 5,11 %, financiación del bono social, impuesto de hidrocarburos 0,00234 €/kWh. Es una estimación para comparar; la factura real puede variar en céntimos.</p>
+      <p>Una herramienta gratuita de <b>Elekobox Soluciones Informáticas</b> · Foz · WhatsApp y teléfono 631 915 793 · infoelekobox@gmail.com · <a href="privacidad.html">Privacidad</a></p>
+      <p>Cálculo con los impuestos y cargos vigentes en España: IVA 21 %, impuesto especial sobre la electricidad 5,11 %, financiación del bono social, impuesto de hidrocarburos 0,00234 €/kWh. Es una estimación para comparar; la factura real puede variar en céntimos. Esta web no usa cookies.</p>
     </div>
   </div>
 </footer>
@@ -271,6 +321,11 @@ const num=i=>{const v=parseFloat(String($(i).value).replace(",","."));return isF
 const eur=v=>v.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
 const eur0=v=>Math.round(v).toLocaleString("es-ES")+" €";
 let tab="luz";
+let extraFactura={servicios:[],maxPot:null};   // datos que solo salen al subir la factura
+let ultimo={};                                 // resumen del último cálculo (para el aviso de llamada)
+const cuenta=p=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:p,event:true})}catch(e){}};
+const PASOS=[2.3,3.45,4.6,5.75,6.93,8.05,9.2,10.35,11.5,13.86];
+const mediana=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.floor(s.length/2)]:0};
 try{if(localStorage.getItem("cmp-luzgas-tab")==="gas")tab="gas"}catch(e){}
 
 function calcLuz(o){
@@ -321,11 +376,75 @@ function render(){
     }
   }
   msg+=` Os envío mi factura para que me hagáis el cambio.`;
+  ultimo={tipo:tab,mensaje:msg};
+  avisos();
   $("wa").href="https://wa.me/34631915793?text="+encodeURIComponent(msg);
   $("mail").href="mailto:infoelekobox@gmail.com?subject="+encodeURIComponent("Quiero cambiar mi tarifa de "+tab)+"&body="+encodeURIComponent(msg+"\n\n(Adjunto la factura)");
 }
 
+function avisos(){
+  const out=[],cierre=" <b>Llámanos y te lo revisamos gratis.</b>";
+  if(tab==="luz"){
+    const d=num("l-dias")||30,P=Math.max(num("l-p1"),num("l-p2"));
+    const kwh=$("l-per").checked?num("l-kp")+num("l-kl")+num("l-kv"):num("l-kwh");
+    // 1) Potencia demasiado alta
+    if(P>0){
+      const menores=PASOS.filter(x=>x<P-0.01);
+      let nueva=null;
+      if(extraFactura.maxPot>0){nueva=menores.filter(x=>x>=extraFactura.maxPot*1.15).sort((a,b)=>a-b)[0]??null}
+      else if(P>=5.75&&kwh/d<7){nueva=menores[menores.length-1]??null}
+      if(nueva){
+        const pr=mediana(LUZ0.map(o=>(+o.p1||0)+(+o.p2||0)));
+        const ah=Math.round((P-nueva)*pr*365*1.27/5)*5;
+        if(ah>=10)out.push(`⚡ <b>Puede que tengas demasiada potencia.</b> Tienes ${String(P).replace(".",",")} kW; si bajas a ${String(nueva).replace(".",",")} kW ahorrarías unos <b>${ah} € más al año</b>, sin notar nada en casa.`+cierre);
+      }
+    }
+    // 2) Mucho consumo nocturno / fin de semana
+    if($("l-per").checked){
+      const t=num("l-kp")+num("l-kl")+num("l-kv");
+      if(t>0&&num("l-kv")/t>0.45)out.push(`🌙 <b>Gastas mucho por la noche y los fines de semana</b> (${Math.round(num("l-kv")/t*100)} % de tu consumo). Una tarifa con precios por horas te puede salir aún más barata.`+cierre);
+    }
+    // 3) Bono social
+    out.push(`🧓 <b>¿Pensionista, familia numerosa o con pocos ingresos?</b> Puede que tengas derecho al bono social, un descuento importante en la factura de la luz.`+cierre);
+  }else{
+    const d=num("g-dias")||60,anual=num("g-kwh")*365/d,rl=$("g-rl").value;
+    if(anual>0&&anual<=5000&&rl!=="1")out.push(`🔥 <b>Tu peaje de gas podría ser más barato.</b> Por tu consumo (unos ${Math.round(anual/100)*100} kWh al año) te corresponde el RL.1, que tiene un término fijo más bajo que el RL.${rl}.`+cierre);
+  }
+  // 4) Servicios extra vistos en la factura
+  for(const s of extraFactura.servicios.slice(0,3))out.push(`🧾 <b>Tu factura incluye «${s.label}»</b> (${eur(s.eur)}). Muchas veces no hace falta y se puede quitar.`+cierre);
+  $("extras").innerHTML=out.map(x=>`<div class="extra"><p>${x}</p></div>`).join("");
+}
+
+async function pedirLlamada(e){
+  e.preventDefault();
+  const st=$("ll-st"),nombre=$("ll-nombre").value.trim(),tel=$("ll-tel").value.replace(/[^\d+]/g,"");
+  st.className="llam-st";
+  if($("ll-honey").value)return;
+  if(nombre.length<2){st.className="llam-st ko";st.textContent="Escribe tu nombre.";$("ll-nombre").focus();return}
+  if(!/^(\+?34)?[6789]\d{8}$/.test(tel)){st.className="llam-st ko";st.textContent="Escribe un teléfono válido (9 cifras).";$("ll-tel").focus();return}
+  if(!$("ll-ok").checked){st.className="llam-st ko";st.textContent="Tienes que aceptar la política de privacidad.";return}
+  const pre=tab[0],datos={
+    _subject:"📞 Llamar a "+nombre+" (comparador "+tab+")",_template:"table",_captcha:"false",
+    Nombre:nombre,Telefono:tel,Cuando_llamar:$("ll-hora").value,Factura_de:tab,
+    Pago:num(pre+"-pag")?eur(num(pre+"-pag")):"no lo puso",Dias:num(pre+"-dias")||"",
+    Resultado:$("hero").innerText.replace(/\s+/g," ").trim(),
+    Avisos:$("extras").innerText.replace(/\s+/g," ").trim()||"ninguno",
+    Detalle:tab==="luz"?`Potencia ${num("l-p1")}/${num("l-p2")} kW · consumo ${$("l-per").checked?num("l-kp")+"/"+num("l-kl")+"/"+num("l-kv")+" kWh (punta/llano/valle)":num("l-kwh")+" kWh"}`:`Consumo ${num("g-kwh")} kWh · peaje RL.${$("g-rl").value}`
+  };
+  $("ll-btn").disabled=true;st.textContent="Enviando…";
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/infoelekobox@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(datos)});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&String(j.success)==="true"){st.textContent="✅ ¡Listo, "+nombre+"! Te llamamos lo antes posible.";$("f-llamada").reset();cuenta("llamada-pedida")}
+    else throw new Error(j.message||r.status);
+  }catch(err){
+    console.warn(err);st.className="llam-st ko";
+    st.innerHTML=`No se ha podido enviar. Llámanos o escríbenos al <a href="https://wa.me/34631915793?text=${encodeURIComponent("Hola Elekobox, soy "+nombre+". ¿Me podéis llamar al "+tel+"? He usado el comparador de "+tab+".")}" target="_blank" rel="noopener">WhatsApp 631 915 793</a>.`;
+  }finally{$("ll-btn").disabled=false}
+}
+
 function setTab(k){
+  if(k!==tab)extraFactura={servicios:[],maxPot:null};
   tab=k;try{localStorage.setItem("cmp-luzgas-tab",k)}catch(e){}
   for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.k===k);
   $("f-luz").hidden=k!=="luz";$("f-gas").hidden=k!=="gas";
@@ -374,6 +493,13 @@ function leer(txtRaw){
     const rl=txt.match(/\bRL\.?\s?([123])\b/i)||txt.match(/tarifa\s*(?:de\s*acceso\s*)?3\.([123])\b/i);
     r.rl=rl?rl[1]:(k!=null&&r.dias?((k*365/r.dias)<=5000?"1":(k*365/r.dias)<=15000?"2":"3"):null);
   }
+  // Extras que solo salen de la factura
+  r.servicios=[];
+  for(const m of txt.matchAll(new RegExp("((?:servicio|mantenimiento|seguro|asistencia|pack|protecci[oó]n|urgencias)[^\\n\\d€]{0,45}?)\\s*"+NUM+"\\s*€","gi"))){
+    const label=m[1].replace(/[:.\-–\s]+$/,"").trim(),v=pn(m[2]);
+    if(v>0&&v<200&&!/alquiler|bono social|equipos? de medida/i.test(label)&&!r.servicios.some(s=>s.label.toLowerCase()===label.toLowerCase()))r.servicios.push({label,eur:v});
+  }
+  r.maxPot=first(txt,[new RegExp("(?:max[ií]metro|potencia\\s*m[aá]xima\\s*(?:demandada|registrada|alcanzada)?)\\s*(?:\\(?P\\d\\)?)?[^\\d\\n]{0,30}"+NUM+"\\s*kW\\b(?!h)","i")]);
   return r;
 }
 async function textoPDF(file,st){
@@ -406,6 +532,7 @@ function poner(id,v,dec){const e=$(id);e.classList.remove("auto","falta");if(v==
 function aplicar(r){
   const ok=[],ko=[],f=(c,id,lab,v,dec)=>(poner(id,v,dec)?ok:ko).push(lab+(v>0?": "+String(dec?(+v).toFixed(2)+" €":Math.round(v*100)/100).replace(".",","):""));
   setTab(r.tipo);
+  extraFactura={servicios:r.servicios||[],maxPot:r.maxPot>0?r.maxPot:null};
   f(0,(r.tipo[0])+"-dias","Días facturados",r.dias);
   if(r.tipo==="luz"){
     f(0,"l-p1","Potencia P1 (kW)",r.p1);f(0,"l-p2","Potencia P2 (kW)",r.p2);
@@ -426,7 +553,9 @@ async function subir(file){
     st("Leyendo tu factura…");
     const pdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name);
     const txt=pdf?await textoPDF(file,st):await ocr(file,st);
+    cuenta(pdf?"subida-pdf":"subida-foto");
     const {ok,ko}=aplicar(leer(txt));
+    cuenta(ok.length?"lectura-ok":"lectura-fallo");
     const tipo=$("f-luz").hidden?"gas":"luz";
     if(!ok.length){box.innerHTML='<p class="ko">No hemos podido leer los datos de esta factura. Prueba con el PDF que te manda la compañía o con una foto más nítida y de frente, o escríbelos a mano abajo.</p>';return}
     box.innerHTML=`<p>✅ Factura de <b>${tipo}</b> leída. Revisa que los datos coinciden con tu factura:</p><ul>${ok.map(x=>`<li>${x}</li>`).join("")}</ul>`+(ko.length?`<p class="ko">No hemos encontrado: ${ko.join(", ")}. Escríbelo abajo (está marcado en rojo).</p>`:"");
@@ -434,6 +563,9 @@ async function subir(file){
   }catch(e){console.error(e);box.innerHTML='<p class="ko">No se ha podido leer el archivo. Comprueba tu conexión e inténtalo de nuevo, o escribe los datos a mano abajo.</p>'}
 }
 $("up").addEventListener("change",e=>{subir(e.target.files[0]);e.target.value=""});
+$("f-llamada").addEventListener("submit",pedirLlamada);
+$("llamada").addEventListener("toggle",()=>{if($("llamada").open){cuenta("llamada-abierta");$("ll-nombre").focus()}});
+for(const [id,ev] of [["wa","whatsapp-factura"],["mail","email-factura"],["wa-movil","whatsapp-fibra-movil"]])$(id).addEventListener("click",()=>cuenta(ev));
 const dz=$("drop");
 for(const ev of ["dragenter","dragover"])dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("over")});
 for(const ev of ["dragleave","drop"])dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over")});
@@ -445,5 +577,6 @@ addEventListener("DOMContentLoaded",()=>setTimeout(()=>{per();render()},0));
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script data-goatcounter="https://elekobox.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
