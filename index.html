@@ -424,7 +424,7 @@ async function pedirLlamada(e){
   if(!/^(\+?34)?[6789]\d{8}$/.test(tel)){st.className="llam-st ko";st.textContent="Escribe un teléfono válido (9 cifras).";$("ll-tel").focus();return}
   if(!$("ll-ok").checked){st.className="llam-st ko";st.textContent="Tienes que aceptar la política de privacidad.";return}
   const pre=tab[0],datos={
-    _subject:"📞 Llamar a "+nombre+" (comparador "+tab+")",_template:"table",_captcha:"false",
+    access_key:"202081f4-6313-447f-8e4f-ca12d5d9ccc5",subject:"📞 Llamar a "+nombre+" (comparador "+tab+")",from_name:"Comparador Elekobox",
     Nombre:nombre,Telefono:tel,Cuando_llamar:$("ll-hora").value,Factura_de:tab,
     Pago:num(pre+"-pag")?eur(num(pre+"-pag")):"no lo puso",Dias:num(pre+"-dias")||"",
     Resultado:$("hero").innerText.replace(/\s+/g," ").trim(),
@@ -433,9 +433,9 @@ async function pedirLlamada(e){
   };
   $("ll-btn").disabled=true;st.textContent="Enviando…";
   try{
-    const r=await fetch("https://formsubmit.co/ajax/infoelekobox@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(datos)});
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(datos)});
     const j=await r.json().catch(()=>({}));
-    if(r.ok&&String(j.success)==="true"){st.textContent="✅ ¡Listo, "+nombre+"! Te llamamos lo antes posible.";$("f-llamada").reset();cuenta("llamada-pedida")}
+    if(r.ok&&j.success===true){st.textContent="✅ ¡Listo, "+nombre+"! Te llamamos lo antes posible.";$("f-llamada").reset();cuenta("llamada-pedida")}
     else throw new Error(j.message||r.status);
   }catch(err){
     console.warn(err);st.className="llam-st ko";
