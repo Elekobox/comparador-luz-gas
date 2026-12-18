@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Comparador de luz y gas Elekobox</title>
-<meta name="claude:search" content="Comparador de facturas de luz y gas para España. Introduces los datos de tu factura (días, potencia contratada, consumo en kWh y lo que pagaste) y la página calcula cuánto te costaría la misma factura con otras compañías y ofertas, ordenadas de más barata a más cara, con el ahorro al año. Con la marca Elekobox Soluciones Informáticas en morado y amarillo, barras de comparación y tabla de precios editable y botones para enviar la factura por WhatsApp o email y pedir el cambio de compañía, al estilo de los comparadores de tarifas eléctricas.">
+<meta name="claude:search" content="Comparador de facturas de luz y gas de Elekobox Soluciones Informáticas para clientes en España. El cliente introduce los datos de su factura (días, potencia, consumo y lo que pagó) y ve solo el precio nuevo que pagaría y cuánto ahorra al año, sin nombres de compañías, con botones para enviar la factura por WhatsApp o email a Elekobox.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -104,7 +104,7 @@ footer b{color:var(--ye)}
     <div>
       <span class="sub">Elekobox Soluciones</span>
       <h1>Comparador de luz y gas</h1>
-      <p class="lede">Copia los datos de tu última factura y mira cuánto te habría costado esa misma factura con cada compañía, de la más barata a la más cara.</p>
+      <p class="lede">Copia los datos de tu última factura y mira cuánto pagarías con nuestra mejor oferta y cuánto ahorras al año.</p>
       <div class="tabs" role="tablist">
         <button id="tab-luz" role="tab" aria-selected="true" data-k="luz">Luz</button>
         <button id="tab-gas" role="tab" aria-selected="false" data-k="gas">Gas</button>
@@ -142,7 +142,6 @@ footer b{color:var(--ye)}
           <legend>Lo que pagaste</legend>
           <div class="row">
             <label class="paid"><span>Total de la factura con IVA (€)</span><input id="l-pag" type="number" step="0.01" min="0" value="78.40" inputmode="decimal"></label>
-            <label><span>Tu compañía actual</span><select id="l-cia"></select></label>
           </div>
         </fieldset>
         <p class="hint">Los valores de ejemplo son una factura típica de un piso. Cámbialos por los tuyos.</p>
@@ -172,7 +171,6 @@ footer b{color:var(--ye)}
           <legend>Lo que pagaste</legend>
           <div class="row">
             <label class="paid"><span>Total de la factura con IVA (€)</span><input id="g-pag" type="number" step="0.01" min="0" value="92.10" inputmode="decimal"></label>
-            <label><span>Tu compañía actual</span><select id="g-cia"></select></label>
           </div>
         </fieldset>
         <p class="hint">Los valores de ejemplo son una factura bimestral de invierno con calefacción. Cámbialos por los tuyos.</p>
@@ -183,30 +181,17 @@ footer b{color:var(--ye)}
       <div id="hero" class="hero"></div>
       <div class="cta" id="cta">
         <h3>¿Te interesa? Nosotros te hacemos el cambio</h3>
-        <p>Envíanos tu factura y en Elekobox nos encargamos de todo el contrato con la nueva compañía, sin coste para ti.</p>
+        <p>Envíanos tu factura y en Elekobox te decimos la compañía y nos encargamos de todo el cambio, sin coste para ti.</p>
         <div class="cta-btns">
           <a class="btn wa" id="wa" href="https://wa.me/34631915793" target="_blank" rel="noopener">Enviar factura por WhatsApp</a>
           <a class="btn" id="mail" href="mailto:infoelekobox@gmail.com" target="_blank" rel="noopener">Enviar por email</a>
         </div>
         <p class="cta-dato">WhatsApp y teléfono: <b>631 915 793</b> · Email: <b>infoelekobox@gmail.com</b><br>Adjunta una foto o el PDF de tu factura en el mensaje.</p>
       </div>
-      <div id="list" class="list"></div>
-      <p class="note">Precios de comparadores públicos, sin descuentos de bienvenida, con impuestos (IVA 21 %, impuesto eléctrico o de hidrocarburos), bono social y alquiler de contador. Las ofertas cambian a menudo: confirma el precio en la web de la compañía antes de cambiarte, y corrígelo abajo si no coincide.</p>
+      <p class="note">Estimación con las mejores ofertas actuales del mercado, revisadas cada día, sin descuentos de bienvenida y con impuestos (IVA 21 %, impuesto eléctrico o de hidrocarburos), bono social y alquiler de contador. El precio final te lo confirmamos al ver tu factura.</p>
     </div>
   </div>
 </main>
-
-<section class="band circ" id="precios">
-  <div class="wrap">
-    <h2 id="t-precios">Precios de las ofertas de luz</h2>
-    <p class="lede">Precios sin impuestos, revisados cada día. Última actualización: <b id="fecha"></b>. Edita cualquier precio o añade la oferta que te han hecho; se guarda en este navegador hasta la próxima actualización. Un 0 significa que la compañía no publica esa tarifa.</p>
-    <div class="scroll"><table id="tbl"></table></div>
-    <div class="bar-btns">
-      <button class="btn" id="add" type="button">Añadir oferta</button>
-      <button class="btn alt2" id="reset" type="button">Volver a los precios de referencia</button>
-    </div>
-  </div>
-</section>
 
 <section class="band guide">
   <div class="wrap">
@@ -237,45 +222,37 @@ footer b{color:var(--ye)}
 /*DATOS-INICIO*/
 const FECHA="17/12/2026";
 const LUZ0=[
-  {n:"PVPC (tarifa regulada)",o:"Media últimos 30 días",ep:0.2262,el:0.2262,ev:0.2262,p1:0.0812,p2:0.0042,f:"Selectra 16/12 (energía); potencia regulada aprox."},
-  {n:"Plenitude",o:"Fácil Plus 36 Meses",ep:0.08999,el:0.08999,ev:0.08999,p1:0.1125,p2:0.1125,f:"Selectra 16/12"},
-  {n:"Imagina Energía",o:"Plan Base Sin Horas",ep:0.1391,el:0.1391,ev:0.1391,p1:0.1085,p2:0.0557,f:"preciosluzhoy dic"},
-  {n:"CHC Energía",o:"Plan Estrella Dúo",ep:0.1390,el:0.1390,ev:0.1390,p1:0.1085,p2:0.0833,f:"preciosluzhoy dic"},
-  {n:"Endesa",o:"Conecta Luz",ep:0.1444,el:0.1444,ev:0.1444,p1:0.0937,p2:0.0937,f:"Comparadores dic; P2 no publicada, igual a P1"},
-  {n:"Visalia",o:"Fijo 24 h",ep:0.1448,el:0.1448,ev:0.1448,p1:0.0767,p2:0.0767,f:"preciosluzhoy dic"},
-  {n:"Nibaniba",o:"Zen",ep:0.1470,el:0.1470,ev:0.1470,p1:0.0990,p2:0.0990,f:"preciosluzhoy dic"},
-  {n:"Naturgy",o:"Por Uso Luz",ep:0.1480,el:0.1480,ev:0.1480,p1:0.12303,p2:0.06156,f:"Alianza Energética 14/12; potencia de su Tarifa Noche"},
-  {n:"Naturgy",o:"Tarifa Noche",ep:0.218,el:0.145,ev:0.110,p1:0.12303,p2:0.06156,f:"Selectra 16/12"},
-  {n:"Repsol",o:"Sin Horarios",ep:0.1499,el:0.1499,ev:0.1499,p1:0.09973,p2:0.09973,f:"Selectra 16/12"},
-  {n:"Repsol",o:"Ahorro Potencia",ep:0.2099,el:0.2099,ev:0.2099,p1:0.08443,p2:0.00199,f:"Selectra 16/12"},
-  {n:"Octopus Energy",o:"Octopus Relax",ep:0.1590,el:0.1590,ev:0.1590,p1:0.1200,p2:0.1200,f:"preciosluzhoy dic"},
-  {n:"Octopus Energy",o:"Octopus 3",ep:0.183,el:0.155,ev:0.149,p1:0.11836,p2:0.11836,f:"Selectra 16/12"},
-  {n:"TotalEnergies",o:"A tu aire Luz Siempre",ep:0.1599,el:0.1599,ev:0.1599,p1:0.0945,p2:0.0945,f:"preciosluzhoy dic"},
-  {n:"Iberdrola",o:"Plan Online",ep:0.1760,el:0.1760,ev:0.1760,p1:0.1082,p2:0.1082,f:"Alianza Energética 14/12; potencia de preciosluzhoy"}
+  {ep:0.2262,el:0.2262,ev:0.2262,p1:0.0812,p2:0.0042},
+  {ep:0.08999,el:0.08999,ev:0.08999,p1:0.1125,p2:0.1125},
+  {ep:0.1391,el:0.1391,ev:0.1391,p1:0.1085,p2:0.0557},
+  {ep:0.1390,el:0.1390,ev:0.1390,p1:0.1085,p2:0.0833},
+  {ep:0.1444,el:0.1444,ev:0.1444,p1:0.0937,p2:0.0937},
+  {ep:0.1448,el:0.1448,ev:0.1448,p1:0.0767,p2:0.0767},
+  {ep:0.1470,el:0.1470,ev:0.1470,p1:0.0990,p2:0.0990},
+  {ep:0.1480,el:0.1480,ev:0.1480,p1:0.12303,p2:0.06156},
+  {ep:0.218,el:0.145,ev:0.110,p1:0.12303,p2:0.06156},
+  {ep:0.1499,el:0.1499,ev:0.1499,p1:0.09973,p2:0.09973},
+  {ep:0.2099,el:0.2099,ev:0.2099,p1:0.08443,p2:0.00199},
+  {ep:0.1590,el:0.1590,ev:0.1590,p1:0.1200,p2:0.1200},
+  {ep:0.183,el:0.155,ev:0.149,p1:0.11836,p2:0.11836},
+  {ep:0.1599,el:0.1599,ev:0.1599,p1:0.0945,p2:0.0945},
+  {ep:0.1760,el:0.1760,ev:0.1760,p1:0.1082,p2:0.1082}
 ];
 const GAS0=[
-  {n:"TUR (tarifa regulada)",o:"Comercializadora de referencia",f1:0.1260,v1:0.05253,f2:0.2688,v2:0.05043,f3:0.6355,v3:0.04699,f:"BOE, vigente hasta 31/12/2026"},
-  {n:"Plenitude",o:"Fácil Plus Gas",f1:0.1704,v1:0.0899,f2:0.2931,v2:0.0878,f3:0,v3:0,f:"preciogas 16/12"},
-  {n:"Naturgy",o:"Por Uso Gas",f1:0.1753,v1:0.1010,f2:0.3141,v2:0.0989,f3:0,v3:0,f:"preciogas 16/12"},
-  {n:"Imagina Energía",o:"Gas Flex",f1:0.1809,v1:0.0680,f2:0,v2:0,f3:0,v3:0,f:"Alianza Energética 14/12; fijo = cuota de gestión 5,50 €/mes"},
-  {n:"Yoigo / MásMóvil",o:"Tarifa Gas",f1:0.2115,v1:0.0980,f2:0.4079,v2:0.0920,f3:0,v3:0,f:"preciogas 16/12"},
-  {n:"Endesa",o:"Conecta Gas",f1:0.2362,v1:0.1091,f2:0,v2:0,f3:0,v3:0,f:"Alianza Energética 14/12"}
+  {f1:0.1260,v1:0.05253,f2:0.2688,v2:0.05043,f3:0.6355,v3:0.04699},
+  {f1:0.1704,v1:0.0899,f2:0.2931,v2:0.0878,f3:0,v3:0},
+  {f1:0.1753,v1:0.1010,f2:0.3141,v2:0.0989,f3:0,v3:0},
+  {f1:0.1809,v1:0.0680,f2:0,v2:0,f3:0,v3:0},
+  {f1:0.2115,v1:0.0980,f2:0.4079,v2:0.0920,f3:0,v3:0},
+  {f1:0.2362,v1:0.1091,f2:0,v2:0,f3:0,v3:0}
 ];
 /*DATOS-FIN*/
-const COLS={
-  luz:[["n","Compañía","txt"],["o","Oferta","txt"],["ep","Punta €/kWh"],["el","Llano €/kWh"],["ev","Valle €/kWh"],["p1","Pot. P1 €/kW·día"],["p2","Pot. P2 €/kW·día"],["f","Fuente","txt"]],
-  gas:[["n","Compañía","txt"],["o","Oferta","txt"],["f1","RL.1 fijo €/día"],["v1","RL.1 €/kWh"],["f2","RL.2 fijo €/día"],["v2","RL.2 €/kWh"],["f3","RL.3 fijo €/día"],["v3","RL.3 €/kWh"],["f","Fuente","txt"]]
-};
-const K="cmp-luzgas-v1";
-const clone=a=>JSON.parse(JSON.stringify(a));
-let st={tab:"luz",fecha:FECHA,luz:clone(LUZ0),gas:clone(GAS0)};
-try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s&&Array.isArray(s.luz)&&Array.isArray(s.gas)){if(s.fecha===FECHA)st=Object.assign(st,s);else st.tab=s.tab||"luz"}}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const $=i=>document.getElementById(i);
 const num=i=>{const v=parseFloat(String($(i).value).replace(",","."));return isFinite(v)&&v>0?v:0};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur=v=>v.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
 const eur0=v=>Math.round(v).toLocaleString("es-ES")+" €";
+let tab="luz";
+try{if(localStorage.getItem("cmp-luzgas-tab")==="gas")tab="gas"}catch(e){}
 
 function calcLuz(o){
   const d=num("l-dias")||30,P1=num("l-p1"),P2=num("l-p2");
@@ -288,89 +265,51 @@ function calcLuz(o){
   const bono=0.012742*d;
   const iee=Math.max((pot+ene+bono)*0.0511269632,kwh*0.001);
   const cont=0.0266*d;
-  const base=pot+ene+bono+iee+cont,iva=base*0.21;
-  return {total:base+iva,d,rows:[["Potencia",pot],["Energía ("+Math.round(kwh)+" kWh)",ene],["Bono social",bono],["Impuesto eléctrico",iee],["Alquiler de contador",cont],["IVA 21 %",iva]]};
+  const base=pot+ene+bono+iee+cont;
+  return {total:base*1.21,d};
 }
 function calcGas(o){
   const d=num("g-dias")||60,k=num("g-kwh"),rl=$("g-rl").value;
-  const fijo=(+o["f"+rl]||0)*d,vari=(+o["v"+rl]||0)*k,ih=0.00234*k,cont=(rl==="1"?0.0207:rl==="2"?0.0295:0.0605)*d;
-  const base=fijo+vari+ih+cont,iva=base*0.21;
-  return {total:base+iva,d,rows:[["Término fijo",fijo],["Consumo ("+Math.round(k)+" kWh)",vari],["Impuesto de hidrocarburos",ih],["Alquiler de contador",cont],["IVA 21 %",iva]]};
-}
-
-function fillCia(){
-  for(const k of ["luz","gas"]){
-    const s=$(k[0]+"-cia"),cur=s.value||s.dataset.v||"";
-    s.innerHTML='<option value="">Otra / no lo sé</option>'+st[k].map(o=>`<option>${esc(o.n+" · "+o.o)}</option>`).join("");
-    if([...s.options].some(x=>x.value===cur))s.value=cur;
-  }
+  const base=(+o["f"+rl]||0)*d+(+o["v"+rl]||0)*k+0.00234*k+(rl==="1"?0.0207:rl==="2"?0.0295:0.0605)*d;
+  return {total:base*1.21,d};
 }
 
 function render(){
-  const k=st.tab,calc=k==="luz"?calcLuz:calcGas,pre=k[0];
-  const paid=num(pre+"-pag"),mine=$(pre+"-cia").value;
-  const res=st[k].map((o,i)=>({o,i,...calc(o)})).filter(r=>(r.o.n||r.o.o)&&(k==="luz"?(+r.o.ep>0&&+r.o.p1>0):(+r.o["v"+$("g-rl").value]>0))).sort((a,b)=>a.total-b.total);
-  if(!res.length){$("hero").className="hero bad";$("hero").innerHTML="<p>No hay ofertas. Añade una en la tabla de precios.</p>";$("list").innerHTML="";return}
-  const best=res[0],d=best.d,yr=365/d,max=Math.max(paid,res[res.length-1].total);
+  const luz=tab==="luz",pre=tab[0],paid=num(pre+"-pag");
+  const res=(luz?LUZ0:GAS0).filter(o=>luz?(+o.ep>0&&+o.p1>0):(+o["v"+$("g-rl").value]>0)).map(luz?calcLuz:calcGas).sort((a,b)=>a.total-b.total);
   const h=$("hero");
-  if(paid){
-    const diff=paid-best.total;
-    if(diff>0.5){h.className="hero";h.innerHTML=`<div>Podrías ahorrar unos</div><div class="big">${eur0(diff*yr)} al año</div><p>con <b>${esc(best.o.n)} · ${esc(best.o.o)}</b>: esta factura habría sido de ${eur(best.total)} en vez de ${eur(paid)} (${eur(diff)} menos).</p>`}
-    else{h.className="hero bad";h.innerHTML=`<div class="big">Ya pagas poco</div><p>Ninguna oferta de la lista mejora tus ${eur(paid)}. La más barata saldría por ${eur(best.total)}.</p>`}
-  }else{h.className="hero";h.innerHTML=`<div>La más barata para tu consumo</div><div class="big">${eur(best.total)}</div><p>${esc(best.o.n)} · ${esc(best.o.o)}. Escribe lo que pagaste para ver cuánto ahorras.</p>`}
-  let html=paid?`<div class="paidline"><span>Lo que pagaste</span><span>${eur(paid)}</span></div>`:"";
-  html+=res.map((r,j)=>{
-    const lbl=r.o.n+" · "+r.o.o,isMine=mine&&lbl===mine,dif=paid?r.total-paid:0;
-    const sign=dif>0?"up":"down",dtxt=paid?`<small class="${sign}">${dif>0?"+":"−"}${eur(Math.abs(dif))} · ${dif>0?"+":"−"}${eur0(Math.abs(dif)*yr)}/año</small>`:"";
-    return `<details class="item${j===0?" first":""}${isMine?" mine":""}"><summary><span class="pos">${j+1}</span><span class="name">${esc(r.o.n)}${j===0?'<span class="tag best">Más barata</span>':""}${isMine?'<span class="tag">Tu compañía</span>':""}<small>${esc(r.o.o)}</small></span><span class="cost">${eur(r.total)}${dtxt}</span><span class="bar"><i style="width:${(r.total/max*100).toFixed(1)}%"></i></span></summary><div class="det">${r.rows.map(x=>`<div><span>${x[0]}</span><span>${eur(x[1])}</span></div>`).join("")}<div><span>Total</span><span>${eur(r.total)}</span></div></div></details>`;
-  }).join("");
-  $("list").innerHTML=html;
-  const tipo=k==="luz"?"luz":"gas";
-  let msg=`Hola Elekobox, he usado vuestro comparador de ${tipo}.`;
-  if(paid)msg+=` En mi última factura pagué ${eur(paid)} (${d} días).`;
-  if(paid&&paid-best.total>0.5)msg+=` Me sale más barato con ${best.o.n} · ${best.o.o}: unos ${eur0((paid-best.total)*yr)} de ahorro al año.`;
-  else msg+=` La opción más barata que me sale es ${best.o.n} · ${best.o.o}.`;
+  let msg=`Hola Elekobox, he usado vuestro comparador de ${tab}.`;
+  if(!res.length||!paid){
+    h.className="hero bad";
+    h.innerHTML=`<div class="big">¿Cuánto pagaste?</div><p>Escribe el total de tu factura con IVA para ver tu precio nuevo y lo que ahorras al año.</p>`;
+  }else{
+    const best=res[0],d=best.d,yr=365/d,diff=paid-best.total;
+    msg+=` En mi última factura pagué ${eur(paid)} (${d} días).`;
+    if(diff>0.5){
+      h.className="hero";
+      h.innerHTML=`<div>Ahorras unos</div><div class="big">${eur0(diff*yr)} al año</div><p>Precio nuevo: esta factura te saldría por <b>${eur(best.total)}</b> en vez de ${eur(paid)}.</p>`;
+      msg+=` Con vuestra oferta me saldría por ${eur(best.total)}: unos ${eur0(diff*yr)} de ahorro al año.`;
+    }else{
+      h.className="hero bad";
+      h.innerHTML=`<div class="big">Ya pagas buen precio</div><p>Con tus datos no vemos un ahorro claro. Envíanos la factura igualmente y la revisamos sin compromiso.</p>`;
+    }
+  }
   msg+=` Os envío mi factura para que me hagáis el cambio.`;
   $("wa").href="https://wa.me/34631915793?text="+encodeURIComponent(msg);
-  $("mail").href="mailto:infoelekobox@gmail.com?subject="+encodeURIComponent("Quiero cambiar mi tarifa de "+tipo)+"&body="+encodeURIComponent(msg+"\n\n(Adjunto la factura)");
-}
-
-function table(){
-  const k=st.tab,c=COLS[k];
-  $("t-precios").textContent=k==="luz"?"Precios de las ofertas de luz":"Precios de las ofertas de gas";
-  $("tbl").innerHTML=`<thead><tr>${c.map(x=>`<th>${x[1]}</th>`).join("")}<th></th></tr></thead><tbody>${st[k].map((o,i)=>`<tr>${c.map(x=>`<td><input data-r="${i}" data-c="${x[0]}" class="${x[2]||""}" ${x[2]?'type="text"':'type="number" step="0.0001" inputmode="decimal"'} aria-label="${x[1]}" value="${esc(o[x[0]]??"")}"></td>`).join("")}<td><button class="btn x" type="button" data-del="${i}" aria-label="Quitar oferta">Quitar</button></td></tr>`).join("")}</tbody>`;
+  $("mail").href="mailto:infoelekobox@gmail.com?subject="+encodeURIComponent("Quiero cambiar mi tarifa de "+tab)+"&body="+encodeURIComponent(msg+"\n\n(Adjunto la factura)");
 }
 
 function setTab(k){
-  st.tab=k;save();
+  tab=k;try{localStorage.setItem("cmp-luzgas-tab",k)}catch(e){}
   for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.k===k);
   $("f-luz").hidden=k!=="luz";$("f-gas").hidden=k!=="gas";
-  table();render();
+  render();
 }
-
 function per(){const on=$("l-per").checked;$("l-per-box").hidden=!on;$("l-tot-box").hidden=on}
 
 for(const b of document.querySelectorAll(".tabs button"))b.addEventListener("click",()=>setTab(b.dataset.k));
 for(const f of ["f-luz","f-gas"]){$(f).addEventListener("input",()=>{per();render()});$(f).addEventListener("change",()=>{per();render()});$(f).addEventListener("submit",e=>e.preventDefault())}
-$("tbl").addEventListener("input",e=>{
-  const t=e.target;if(!t.dataset.c)return;
-  const o=st[st.tab][+t.dataset.r];o[t.dataset.c]=t.type==="number"?parseFloat(t.value)||0:t.value;
-  save();if(t.type!=="number")fillCia();render();
-});
-$("tbl").addEventListener("click",e=>{
-  const i=e.target.dataset.del;if(i===undefined)return;
-  st[st.tab].splice(+i,1);save();fillCia();table();render();
-});
-$("add").addEventListener("click",()=>{
-  const blank=st.tab==="luz"?{n:"Nueva compañía",o:"Mi oferta",ep:0.12,el:0.12,ev:0.12,p1:0.09,p2:0.09}:{n:"Nueva compañía",o:"Mi oferta",f1:0.2,v1:0.07,f2:0.4,v2:0.068,f3:0.9,v3:0.066};
-  st[st.tab].push(blank);save();fillCia();table();render();
-  const r=$("tbl").querySelector(`input[data-r="${st[st.tab].length-1}"]`);if(r){r.focus();r.select()}
-});
-$("reset").addEventListener("click",()=>{
-  st[st.tab]=clone(st.tab==="luz"?LUZ0:GAS0);save();fillCia();table();render();
-});
-
-$("fecha").textContent=FECHA;fillCia();per();setTab(st.tab==="gas"?"gas":"luz");
+per();setTab(tab);
 addEventListener("DOMContentLoaded",()=>setTimeout(()=>{per();render()},0));
 }
 </script>
