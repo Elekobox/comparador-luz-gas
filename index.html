@@ -305,9 +305,16 @@ function render(){
     const best=res[0],d=best.d,yr=365/d,diff=paid-best.total;
     msg+=` En mi última factura pagué ${eur(paid)} (${d} días).`;
     if(diff>0.5){
+      // Rango aproximado: de ~85 % al 100 % del ahorro calculado, redondeado
+      const s=diff*yr,step=s<100?5:10;
+      let lo=Math.floor(s*0.85/step)*step,hi=Math.round(s/step)*step;
+      if(hi<=lo)hi=lo+step;
+      if(hi-lo>100)lo=hi-100;
+      const pLo=Math.floor(paid-hi/yr),pHi=Math.max(pLo+1,Math.ceil(paid-lo/yr));
+      const ahorro=lo>0?`entre ${lo} y ${hi} €`:`hasta ${hi} €`;
       h.className="hero";
-      h.innerHTML=`<div>Ahorras unos</div><div class="big">${eur0(diff*yr)} al año</div><p>Precio nuevo: esta factura te saldría por <b>${eur(best.total)}</b> en vez de ${eur(paid)}.</p>`;
-      msg+=` Con vuestra oferta me saldría por ${eur(best.total)}: unos ${eur0(diff*yr)} de ahorro al año.`;
+      h.innerHTML=`<div>Podrías ahorrar</div><div class="big">${ahorro} al año</div><p>Precio nuevo aproximado: esta factura te saldría <b>entre ${pLo} y ${pHi} €</b> en vez de ${eur(paid)}. Te damos el precio exacto al ver tu factura.</p>`;
+      msg+=` Según el comparador podría ahorrar ${ahorro} al año (esta factura me saldría entre ${pLo} y ${pHi} €).`;
     }else{
       h.className="hero bad";
       h.innerHTML=`<div class="big">Ya pagas buen precio</div><p>Con tus datos no vemos un ahorro claro. Envíanos la factura igualmente y la revisamos sin compromiso.</p>`;
