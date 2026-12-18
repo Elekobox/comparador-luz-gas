@@ -92,6 +92,18 @@ footer b{color:var(--ye)}
 .cta-btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .cta .btn{display:inline-flex;align-items:center;text-decoration:none;font-size:16px}
 .btn.wa{background:#25d366;color:#0b2e17}
+.up-card{background:var(--ye);color:var(--ink);border:3px solid #111;border-radius:16px;padding:clamp(16px,2.4vw,24px);margin-bottom:18px;box-shadow:6px 6px 0 var(--cr)}
+.up-card h2,.opt2{font-size:clamp(28px,3.4vw,36px);margin:0 0 6px;color:var(--pu)}
+.opt2{color:var(--ye);margin:6px 0 10px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:110px;border:3px dashed var(--pu);border-radius:12px;background:#fff;text-align:center;padding:14px;cursor:pointer;font-weight:800;color:var(--pu)}
+.drop.over{background:var(--cr2)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop small{font-weight:400;color:var(--soft)}
+.up-status{margin:10px 0 0;font-size:15px;max-width:none}
+.up-status ul{margin:6px 0 0;padding-left:20px}
+.up-status .ko{color:#a3122b}
+input.auto{border-color:#2a9d4b;background:#effaf1}
+input.falta{border-color:var(--pink);background:#fff0f2}
 .cta-dato{font-size:14px;color:var(--soft);margin:0}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
@@ -116,6 +128,13 @@ footer b{color:var(--ye)}
 <main class="band">
   <div class="wrap grid">
     <div>
+      <div class="up-card">
+        <h2>Opción 1: sube tu factura</h2>
+        <p>Sube el PDF o una foto de tu factura de luz o de gas y rellenamos los datos por ti. La factura se lee aquí mismo, en tu móvil u ordenador: no se envía a ningún sitio.</p>
+        <label class="drop" id="drop"><input id="up" type="file" accept="application/pdf,image/*">📄 Elegir factura (PDF o foto)<small>o arrástrala aquí</small></label>
+        <div class="up-status" id="up-status" aria-live="polite"></div>
+      </div>
+      <h2 class="opt2">Opción 2: escribe los datos a mano</h2>
       <form id="f-luz" autocomplete="off">
         <h2>Tu factura de luz</h2>
         <fieldset>
@@ -309,6 +328,111 @@ function per(){const on=$("l-per").checked;$("l-per-box").hidden=!on;$("l-tot-bo
 
 for(const b of document.querySelectorAll(".tabs button"))b.addEventListener("click",()=>setTab(b.dataset.k));
 for(const f of ["f-luz","f-gas"]){$(f).addEventListener("input",()=>{per();render()});$(f).addEventListener("change",()=>{per();render()});$(f).addEventListener("submit",e=>e.preventDefault())}
+
+/* ---- Lectura automática de la factura (todo en el navegador) ---- */
+const NUM="(\\d{1,3}(?:\\.\\d{3})+(?:,\\d+)?|\\d+(?:[.,]\\d+)?)";
+const pn=s=>{s=String(s).trim();if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");return parseFloat(s)};
+const allNums=(txt,re)=>[...txt.matchAll(re)].map(m=>pn(m[1])).filter(v=>isFinite(v));
+const first=(txt,res)=>{for(const re of res){const m=txt.match(re);if(m){const v=pn(m[1]);if(isFinite(v))return v}}return null};
+function fechaDias(txt){
+  const m=txt.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})\s*(?:al|a|hasta|-|–)\s*(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/i);
+  if(!m)return null;
+  const y=v=>+v<100?2000+ +v:+v,a=new Date(y(m[3]),m[2]-1,+m[1]),b=new Date(y(m[6]),m[5]-1,+m[4]);
+  const d=Math.round((b-a)/864e5)+1;return d>0&&d<400?d:null;
+}
+function leer(txtRaw){
+  const txt=txtRaw.replace(/[ \t\u00a0]+/g," ");
+  const gasScore=(txt.match(/gas natural|\bRL\.?\s?[123]\b|hidrocarburos|m3\b|m³|término fijo/gi)||[]).length;
+  const luzScore=(txt.match(/potencia|\bkW\b|punta|valle|llano|electricidad|peaje 2\.0/gi)||[]).length;
+  const tipo=gasScore>luzScore?"gas":"luz";
+  const r={tipo};
+  const tot=allNums(txt,new RegExp("(?:total\\s*(?:a\\s*pagar|factura|de\\s*(?:la\\s*)?factura|importe)|importe\\s*(?:total|a\\s*pagar|factura))[^\\d\\n]{0,40}"+NUM,"gi")).filter(v=>v>1&&v<5000);
+  r.pag=tot.length?Math.max(...tot):first(txt,[new RegExp("total[^\\d\\n]{0,30}"+NUM+"\\s*€","i")]);
+  r.dias=first(txt,[/d[ií]as\s*(?:facturados|de\s*facturaci[oó]n|del\s*periodo)\s*:?\s*(\d{1,3})\b/i,/\b(\d{1,3})\s*d[ií]as\b/i]);
+  if(!(r.dias>0&&r.dias<400))r.dias=fechaDias(txt);
+  if(tipo==="luz"){
+    let p1=first(txt,[new RegExp("(?:P1|punta)[^\\d\\n]{0,20}"+NUM+"\\s*kW\\b(?!h)","i")]),p2=first(txt,[new RegExp("(?:P2|valle)[^\\d\\n]{0,20}"+NUM+"\\s*kW\\b(?!h)","i")]);
+    const pot=first(txt,[new RegExp("potencia[^\\n]{0,60}?"+NUM+"\\s*kW\\b(?!h)","i")]);
+    p1=p1??pot;p2=p2??p1;
+    const fix=v=>v==null?null:(v>100?v/1000:v);r.p1=fix(p1);r.p2=fix(p2);
+    const kw=(lab)=>first(txt,[new RegExp("(?:"+lab+")[^\\d\\n]{0,30}"+NUM+"\\s*kWh","i")]);
+    r.kp=kw("punta|P1");r.kl=kw("llano|P2");r.kv=kw("valle|P3");
+    r.kwh=first(txt,[new RegExp("consumo\\s*(?:total|en\\s*el\\s*periodo|facturado|del\\s*periodo)?[^\\d\\n]{0,30}"+NUM+"\\s*kWh","i"),new RegExp(NUM+"\\s*kWh","i")]);
+    if(r.kp!=null&&r.kl!=null&&r.kv!=null)r.kwh=r.kp+r.kl+r.kv;
+  }else{
+    let k=first(txt,[new RegExp("consumo[^\\n]{0,40}?"+NUM+"\\s*kWh","i")]);
+    if(k==null){const all=allNums(txt,new RegExp(NUM+"\\s*kWh","gi"));if(all.length)k=Math.max(...all)}
+    if(k==null){const m3=first(txt,[new RegExp(NUM+"\\s*(?:m3|m³)","i")]);if(m3!=null)k=Math.round(m3*11.5)}
+    r.gkwh=k;
+    const rl=txt.match(/\bRL\.?\s?([123])\b/i)||txt.match(/tarifa\s*(?:de\s*acceso\s*)?3\.([123])\b/i);
+    r.rl=rl?rl[1]:(k!=null&&r.dias?((k*365/r.dias)<=5000?"1":(k*365/r.dias)<=15000?"2":"3"):null);
+  }
+  return r;
+}
+async function textoPDF(file,st){
+  const pdfjs=await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+  const doc=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;
+  let out="";const pages=Math.min(doc.numPages,4);
+  for(let i=1;i<=pages;i++){
+    const c=await (await doc.getPage(i)).getTextContent();let y=null;
+    for(const it of c.items){const yy=Math.round(it.transform[5]);if(y!==null&&Math.abs(yy-y)>3)out+="\n";else if(y!==null)out+=" ";out+=it.str;y=yy}
+    out+="\n";
+  }
+  if(out.replace(/\s/g,"").length>80)return out;
+  st("El PDF es una imagen escaneada: leyendo el texto, puede tardar un poco…");
+  let txt="";
+  for(let i=1;i<=Math.min(doc.numPages,2);i++){
+    const pg=await doc.getPage(i),vp=pg.getViewport({scale:2.5}),cv=document.createElement("canvas");
+    cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
+    txt+=await ocr(cv,st)+"\n";
+  }
+  return txt;
+}
+function cargarTess(){return window.Tesseract?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function ocr(img,st){
+  await cargarTess();
+  const r=await Tesseract.recognize(img,"spa",{logger:m=>{if(m.status==="recognizing text")st("Leyendo la foto… "+Math.round(m.progress*100)+" %")}});
+  return r.data.text;
+}
+function poner(id,v,dec){const e=$(id);e.classList.remove("auto","falta");if(v==null||!(v>0)){e.classList.add("falta");return false}e.value=dec?(+v).toFixed(2):Math.round(v*100)/100;e.classList.add("auto");return true}
+function aplicar(r){
+  const ok=[],ko=[],f=(c,id,lab,v,dec)=>(poner(id,v,dec)?ok:ko).push(lab+(v>0?": "+String(dec?(+v).toFixed(2)+" €":Math.round(v*100)/100).replace(".",","):""));
+  setTab(r.tipo);
+  f(0,(r.tipo[0])+"-dias","Días facturados",r.dias);
+  if(r.tipo==="luz"){
+    f(0,"l-p1","Potencia P1 (kW)",r.p1);f(0,"l-p2","Potencia P2 (kW)",r.p2);
+    const per3=r.kp!=null&&r.kl!=null&&r.kv!=null;$("l-per").checked=per3;per();
+    if(per3){f(0,"l-kp","Punta (kWh)",r.kp);f(0,"l-kl","Llano (kWh)",r.kl);f(0,"l-kv","Valle (kWh)",r.kv)}else f(0,"l-kwh","Consumo total (kWh)",r.kwh);
+  }else{
+    f(0,"g-kwh","Consumo de gas (kWh)",r.gkwh);if(r.rl){$("g-rl").value=r.rl;ok.push("Peaje RL."+r.rl)}else ko.push("Peaje (RL.1, RL.2 o RL.3)");
+  }
+  f(0,(r.tipo[0])+"-pag","Total de la factura",r.pag,true);
+  render();
+  return {ok,ko};
+}
+async function subir(file){
+  const box=$("up-status"),st=m=>box.innerHTML="<p>⏳ "+m+"</p>";
+  if(!file)return;
+  if(file.size>15e6){box.innerHTML='<p class="ko">El archivo es muy grande (máx. 15 MB).</p>';return}
+  try{
+    st("Leyendo tu factura…");
+    const pdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name);
+    const txt=pdf?await textoPDF(file,st):await ocr(file,st);
+    const {ok,ko}=aplicar(leer(txt));
+    const tipo=$("f-luz").hidden?"gas":"luz";
+    if(!ok.length){box.innerHTML='<p class="ko">No hemos podido leer los datos de esta factura. Prueba con el PDF que te manda la compañía o con una foto más nítida y de frente, o escríbelos a mano abajo.</p>';return}
+    box.innerHTML=`<p>✅ Factura de <b>${tipo}</b> leída. Revisa que los datos coinciden con tu factura:</p><ul>${ok.map(x=>`<li>${x}</li>`).join("")}</ul>`+(ko.length?`<p class="ko">No hemos encontrado: ${ko.join(", ")}. Escríbelo abajo (está marcado en rojo).</p>`:"");
+    $("hero").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }catch(e){console.error(e);box.innerHTML='<p class="ko">No se ha podido leer el archivo. Comprueba tu conexión e inténtalo de nuevo, o escribe los datos a mano abajo.</p>'}
+}
+$("up").addEventListener("change",e=>{subir(e.target.files[0]);e.target.value=""});
+const dz=$("drop");
+for(const ev of ["dragenter","dragover"])dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("over")});
+for(const ev of ["dragleave","drop"])dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over")});
+dz.addEventListener("drop",e=>subir(e.dataTransfer.files[0]));
+for(const f of ["f-luz","f-gas"])$(f).addEventListener("input",e=>e.target.classList.remove("auto","falta"));
+
 per();setTab(tab);
 addEventListener("DOMContentLoaded",()=>setTimeout(()=>{per();render()},0));
 }
